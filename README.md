@@ -29,7 +29,7 @@ The app exposes search, filter, OCR, indexing, and document-metadata tools throu
 ### Prerequisites
 
 1. **macOS 12 (Monterey) or later**
-2. **PDF Content Search app installed and running** — [get it here](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme) (one-time purchase €89.99, 30-day free trial, includes free iOS + Android scanner companion apps)
+2. **PDF Content Search app installed and running** — [get it here](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme) (private licence: one-time purchase €89.99; business licence: annual subscription per seat; 30-day free trial; includes free iOS + Android scanner companion apps)
 3. **Swift 5.9+** (Xcode 15+) if building from source
 
 ### Build from source
@@ -128,7 +128,7 @@ PDF Content Search owns the index (full-text + OCR + extracted metadata), the AI
 
 PDF Content Search replaces complex folder structures with lightning-fast full-text search. Highlights:
 
-- **One-time purchase** — €89.99, no subscription
+- **Private or business** — private licence as a one-time purchase (€89.99), business licence as an annual subscription per seat: [juergenkoller.software/en/business.html](https://juergenkoller.software/en/business.html)
 - **Full-text search** across thousands of PDFs in under a second
 - **OCR text recognition** — Apple Vision Framework, makes scans searchable
 - **AI file naming** — phone photo of invoice becomes `250401 Invoice Telekom.pdf`
@@ -137,7 +137,7 @@ PDF Content Search replaces complex folder structures with lightning-fast full-t
 - **Advanced filters** — date, category, sender, amount; boolean operators; wildcards
 - **Spotlight + iCloud Drive** integration
 - **MCP server** (this repo) + REST API
-- **Made for offices, law firms, accountants** — anyone with lots of documents
+- **Made for law firms, planning offices, agencies, consultancies and medical practices** — anyone with lots of documents
 
 → **[Get PDF Content Search at store.juergenkoller.software](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme)**
 
