@@ -1,14 +1,14 @@
 # PDF Content Search MCP Server
 
 [![Swift](https://img.shields.io/badge/Swift-5.9+-orange.svg)](https://swift.org)
-[![Platform](https://img.shields.io/badge/platform-macOS%2012%2B-blue.svg)](https://apple.com/macos)
+[![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-blue.svg)](https://apple.com/macos)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-purple.svg)](https://modelcontextprotocol.io)
 [![juergenkoller-software/pdf-content-search-mcp MCP server](https://glama.ai/mcp/servers/juergenkoller-software/pdf-content-search-mcp/badges/score.svg)](https://glama.ai/mcp/servers/juergenkoller-software/pdf-content-search-mcp)
 
-**Full-text PDF search + OCR for Claude, Cursor, and any MCP client.**
+**Full-text search with OCR across PDFs, scans, images and Apple Mail, for Claude, Cursor, and any MCP client.**
 
-This is the official [Model Context Protocol](https://modelcontextprotocol.io) bridge for [**PDF Content Search**](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme) — a native macOS app that indexes thousands of PDFs (including scanned ones via Apple Vision OCR) and finds anything in under a second.
+This is the official [Model Context Protocol](https://modelcontextprotocol.io) bridge for [**PDF Content Search**](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme) — a native macOS app that searches PDFs, scans, images and Apple Mail including attachments, entirely local on your Mac, with results in under a second.
 
 > **You need the PDF Content Search app installed and running.** This MCP server is a stdio→HTTP bridge — the index, OCR engine, and search live in the app. Get PDF Content Search at [store.juergenkoller.software/apps/pdf-content-search](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme).
 
@@ -20,7 +20,9 @@ This is the official [Model Context Protocol](https://modelcontextprotocol.io) b
 >
 > "Cursor, search 'data processing agreement' across my contracts folder, return the matching PDF + page number."
 
-The app exposes search, filter, OCR, indexing, and document-metadata tools through MCP. Search results include page numbers, highlighted snippets, and bounding-box coordinates from OCR. Full tool list is announced by the server on `tools/list` after `initialize`.
+The app exposes search, filter, OCR, indexing, mail, and document-metadata tools through MCP. Your AI assistant gets the hits with the matching passage. Works with Claude Desktop, Claude Code, Codex CLI, VS Code and Cursor. The full tool list is announced by the server on `tools/list` after `initialize`.
+
+The MCP and REST interfaces are off by default and listen on 127.0.0.1 only.
 
 ---
 
@@ -28,8 +30,8 @@ The app exposes search, filter, OCR, indexing, and document-metadata tools throu
 
 ### Prerequisites
 
-1. **macOS 12 (Monterey) or later**
-2. **PDF Content Search app installed and running** — [get it here](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme) (private licence: one-time purchase €89.99; business licence: annual subscription per seat; 30-day free trial; includes free iOS + Android scanner companion apps)
+1. **macOS 14 (Sonoma) or later**
+2. **PDF Content Search app installed and running** — [get it here](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme) (personal: EUR 89.99 one-time purchase, 30-day free trial; business: EUR 149 net per seat and year)
 3. **Swift 5.9+** (Xcode 15+) if building from source
 
 ### Build from source
@@ -120,7 +122,7 @@ Same pattern — stdio MCP server.
 └────────────────┘                   └────────────────┘                └────────────────────┘
 ```
 
-PDF Content Search owns the index (full-text + OCR + extracted metadata), the AI-naming pipeline, the iOS/Android sync, and the search engine. This bridge keeps the stdio MCP transport open-source so you can audit the wire format independently.
+PDF Content Search owns the index (full-text + OCR + extracted metadata), the Apple Mail index, the sync with the scanner app, and the search engine. This bridge keeps the stdio MCP transport open-source so you can audit the wire format independently.
 
 ---
 
@@ -128,18 +130,16 @@ PDF Content Search owns the index (full-text + OCR + extracted metadata), the AI
 
 PDF Content Search replaces complex folder structures with lightning-fast full-text search. Highlights:
 
-- **Private or business** — private licence as a one-time purchase (€89.99), business licence as an annual subscription per seat: [juergenkoller.software/en/business.html](https://juergenkoller.software/en/business.html)
-- **Full-text search** across thousands of PDFs in under a second
-- **OCR text recognition** — Apple Vision Framework, makes scans searchable
-- **AI file naming** — phone photo of invoice becomes `250401 Invoice Telekom.pdf`
-- **Free companion apps** — iOS and Android scanner apps included
-- **Encrypted sync** to Mac
-- **Advanced filters** — date, category, sender, amount; boolean operators; wildcards
-- **Spotlight + iCloud Drive** integration
+- **Personal or business** — personal licence as a one-time purchase (EUR 89.99, no subscription), business licence EUR 149 net per seat and year: [juergenkoller.software/en/business.html](https://juergenkoller.software/en/business.html)
+- **Full-text search** across PDFs, images and text files, results in under a second even with thousands of files
+- **OCR text recognition** — makes scans and images searchable, locally on your Mac
+- **Apple Mail search** — subject, body and the content of PDF and image attachments
+- **Free scanner app PDF. Scanner.** for iPhone, iPad and Android — scans arrive encrypted on your Mac; optional AI file-name suggestions in the scanner app. The Mac app itself does not use AI.
+- **Filters** — date, file type and size
 - **MCP server** (this repo) + REST API
 - **Made for law firms, planning offices, agencies, consultancies and medical practices** — anyone with lots of documents
 
-→ **[Get PDF Content Search at store.juergenkoller.software](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme)**
+→ **[Get PDF Content Search at store.juergenkoller.software](https://store.juergenkoller.software/en/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme)** · [Product page](https://juergenkoller.software/en/pdf-content-search/?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=github-readme)
 
 ---
 
@@ -152,4 +152,4 @@ MIT — see [LICENSE](LICENSE). Bridge open source; the PDF Content Search app i
 - **Bridge bugs:** [open an issue](https://github.com/juergenkoller-software/pdf-content-search-mcp/issues)
 - **App support:** [support@juergenkoller.software](mailto:support@juergenkoller.software)
 
-Built by [Juergen Koller Software GmbH](https://juergenkoller.software).
+Built by [Jürgen Koller Software GmbH](https://juergenkoller.software).
