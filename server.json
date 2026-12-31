@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "software.juergenkoller/pdf-content-search",
+  "title": "PDF Content Search",
+  "description": "Search PDFs, scans and Apple Mail on your Mac. Needs the PDF Content Search app.",
+  "version": "1.1.0",
+  "websiteUrl": "https://store.juergenkoller.software/apps/pdf-content-search?mtm_source=mcp&mtm_medium=agent&mtm_campaign=pcs-mcp&mtm_content=server-json",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/juergenkoller-software/pdf-content-search-mcp/releases/download/v1.1.0/pdf-content-search-1.1.0.mcpb",
+      "version": "1.1.0",
+      "fileSha256": "28b6a032e7ad239e4ee781459f08b39859f2e42af09f8622fadd4ea7cb53da53",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

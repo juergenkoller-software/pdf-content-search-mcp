@@ -8,6 +8,11 @@ let package = Package(
         .executableTarget(
             name: "pdf-content-search-mcp",
             path: "Sources/pdf-content-search-mcp"
+        ),
+        .testTarget(
+            name: "BridgeTests",
+            dependencies: ["pdf-content-search-mcp"],
+            path: "Tests/BridgeTests"
         )
     ]
 )

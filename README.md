@@ -28,6 +28,12 @@ The MCP and REST interfaces are off by default and listen on 127.0.0.1 only.
 
 ## Installation
 
+### Claude Desktop: one file
+
+Download `pdf-content-search-1.1.0.mcpb` from the [latest release](https://github.com/juergenkoller-software/pdf-content-search-mcp/releases/latest) and open it with Claude Desktop. It asks for the API token, which you find in the app under **Settings → Integrations**. The bundled program runs on Apple Silicon and Intel Macs, is signed and notarized by Apple.
+
+In the app, switch on the REST API server under **Settings → Integrations** and choose at least one folder to search. Both have to be done in the app once.
+
 ### Prerequisites
 
 1. **macOS 14 (Sonoma) or later**
@@ -75,7 +81,7 @@ This repo is the **source code** for that bundled bridge, kept open so you can a
 }
 ```
 
-Get `PDF_CS_TOKEN` from **PDF Content Search → Settings → API Server**, or use the in-app "Set up Claude Desktop" button.
+Get `PDF_CS_TOKEN` from **PDF Content Search → Settings → Integrations**, or use the in-app "Set up Claude Desktop" button.
 
 ### Claude Code
 
@@ -95,7 +101,7 @@ Same pattern — stdio MCP server.
 
 | Variable | Default | Description |
 |---|---|---|
-| `PDF_CS_TOKEN` | _(none)_ | Bearer token matching the app's API Server token (required) |
+| `PDF_CS_TOKEN` | _(none)_ | Bearer token matching the app's API Server token (required for tool calls) |
 | `PDF_CS_PORT` | `44477` | Port of the app's API server |
 | `PDF_CS_HOST` | `127.0.0.1` | Host to reach the app |
 
@@ -105,11 +111,13 @@ Same pattern — stdio MCP server.
 
 - Newline-delimited JSON on stdin/stdout (MCP stdio transport).
 - Each line is POSTed to the app's `/mcp` endpoint verbatim.
-- The first response's `Mcp-Session-Id` header is cached and sent with every subsequent request, so session state survives across messages.
+- The `Mcp-Session-Id` header from `initialize` is cached and sent with every subsequent request. If the app restarts, the handshake is replayed and the request retried.
+- While the app is not running, `initialize`, `tools/list` and `ping` are answered from a built-in tool list, so clients can start before the app. Tool calls fail with a clear message until the app is up, then work without reconnecting.
+- Without `PDF_CS_TOKEN` the bridge only lists tools and never contacts the app.
+- If the configured port does not answer, 44477, 44478 and 44479 are tried.
 - Notifications (requests without `id`) expect HTTP 202 and produce no stdout.
 - Transport errors are turned into JSON-RPC error responses (code `-32000` "Cannot reach PDF Content Search") so the client surfaces a meaningful message instead of hanging.
 - HTTP 401 → JSON-RPC error `-32001` with a hint to rerun the setup.
-- HTTP 404 on an established session drops the cached ID and tells the client to re-initialize.
 
 ---
 
