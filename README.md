@@ -118,6 +118,7 @@ Same pattern — stdio MCP server.
 - Notifications (requests without `id`) expect HTTP 202 and produce no stdout.
 - Transport errors are turned into JSON-RPC error responses (code `-32000` "Cannot reach PDF Content Search") so the client surfaces a meaningful message instead of hanging.
 - HTTP 401 → JSON-RPC error `-32001` with a hint to rerun the setup.
+- Known issue in 1.1.0: if the token is wrong from the start, the message is "Cannot reach PDF Content Search" as well. If the app is running and the API server is on, copy the token again with the **Copy** button in the app; the field itself only shows dots.
 
 ---
 
